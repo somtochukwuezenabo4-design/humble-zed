@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zed DevVision</title>
+  <link rel="icon" href="whatsapp image 2026-02-28 at 10.49.59 pm.jpeg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1> Zed DevVision  </h1>
+  <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h2>Hello, I'm <span>Digital Ricky</span></h2>
+    <p>Creative Developer | Designer | Problem Solver</p>
+    <a href="#projects" class="btn">View Work</a>
+    <a href="#contact" class="btn">Let's Connect</a>
+  </div>
+  <img src="img_20251004_084716_872.jpg" alt="profile">
+</section>
+
+<section id="about" class="about">
+  <h2>About Me</h2>
+  <div class="container">
+    <img src="getcertified.jpg" alt="About Me">
+    <p class="text">
+      I'm a passionate developer who builds beautiful and functional websites using HTML and CSS. I specialize in creating responsive, user-friendly interfaces that provide seamless experiences across all devices. With a strong eye for design and a commitment to clean code, I transform ideas into engaging digital products. I’m always exploring new technologies and techniques to stay ahead and continuously improve my craft.
+    </p>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <h2>My Projects</h2>
+  <div class="projects-grid">
+    <div class="card">
+      <h3>Project One</h3>
+      <p>Modern website/web app design.</p>
+    </div>
+    <div class="card">
+      <h3>Project Two</h3>
+      <p>Creative UI design.</p>
+    </div>
+    <div class="card">
+      <h3>Project Three</h3>
+      <p>Responsive layout.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <form name="contact" method="post" data-netlify="true" data-netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contact">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+    <button type="submit" class="btn">Send Message</button>
+  </form>
+  <h3>OR
+    CONTACT
+    <p>+234 902 725 8082
+      on Whatsapp/Whatsapp Business
+    </p>
+  </h3>
+</section>
+
+<footer>
+  <p>© 2026 Zed DevVision All Rights Reserved.</p>
+</footer>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const siteNav = document.querySelector('#site-nav');
+  const phoneLayout = window.matchMedia('(max-width: 768px)');
+
+  function setMenuOpen(isOpen) {
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') === 'false');
+  });
+
+  siteNav.addEventListener('click', (event) => {
+    if (!phoneLayout.matches) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+    const section = document.querySelector(link.hash);
+    section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+    setMenuOpen(false);
+  });
+
+  document.querySelector('header').addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+
+  phoneLayout.addEventListener('change', () => setMenuOpen(false));
+  menuToggle.hidden = false;
+</script>
+</body>
+</html>

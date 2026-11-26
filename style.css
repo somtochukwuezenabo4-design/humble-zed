@@ -1,0 +1,277 @@
+*{margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:inherit;
+}
+body{
+    background:#0f172a;
+    color:#fff;
+    scroll-behavior:smooth;
+}
+
+img,video,iframe,embed,object{
+    max-width:100%;
+}
+
+img,video{
+    height:auto;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;z-index:1000;
+}
+
+header h1{color:#1f9fd6}
+
+.menu-toggle{display:none}
+
+nav a{
+    color:#fff;
+    margin: 15px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{color:#38bdf8}
+
+section{
+    padding:100px 50px;
+    min-height:100vh;
+}
+
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    max-width:500px
+}
+
+.hero-text h2{
+    font-size:3rem
+}
+.hero-text span{
+    color:#38bdf8
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;padding:12px 25px;
+    background:#38bdf8;color:#000;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero img{
+    width:300px;
+    border-radius:20px;
+    box-shadow:0 0 40px #38bdf8;
+}
+
+.about{
+    background:#020617
+}
+
+.about h2,.projects h2,.contact h2{
+    text-align:center;
+    margin-bottom:30px;
+    margin-top: auto;
+    font-size: 40px;
+}
+
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 20px;
+}
+
+.container img{
+    width:600px;
+    max-width:calc(100% - 150px);
+    flex-shrink:0;
+}
+
+.text{
+    text-align: flex;
+    max-width:600px;
+    margin:auto;
+    line-height:1.6;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#020617;padding:20px;border-radius:15px;
+    transition:0.3s;
+    border:1px solid #1e293b;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #38bdf8;
+}
+
+.card h3{margin-bottom:10px;color:#38bdf8}
+
+.contact{
+    background-color: #0d1320;
+}
+
+.contact form{
+    max-width:500px;margin:auto;
+    display:flex;flex-direction:column;gap:15px;
+}
+
+.contact h3{
+    text-align: center;
+    margin-top: 10px;
+}
+
+.contact h3 p{
+    font-size: xx-large;
+}
+
+input,textarea{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#020617;
+}
+
+@media(max-width:768px){
+    body{
+        font-size:16px;
+        line-height:1.5;
+        overflow-wrap:anywhere;
+    }
+
+    header{
+        position:sticky;
+        padding:8px 16px;
+        gap:12px;
+        flex-wrap:wrap;
+        background:#0b1222;
+    }
+
+    header h1{font-size:1.375rem}
+
+    .menu-toggle:not([hidden]){
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-width:44px;
+        min-height:44px;
+        padding:0 14px;
+        border:1px solid #38bdf8;
+        border-radius:8px;
+        background:transparent;
+        color:#fff;
+        font-size:1rem;
+        cursor:pointer;
+    }
+
+    #site-nav{
+        display:grid;
+        width:100%;
+        background:#0b1222;
+    }
+
+    .menu-toggle:not([hidden]) + #site-nav{
+        position:absolute;
+        top:100%;
+        left:0;
+        padding:8px 16px;
+        border-top:1px solid #1e293b;
+        max-height:calc(100dvh - 100%);
+        overflow-y:auto;
+    }
+
+    .menu-toggle:not([hidden])[aria-expanded="false"] + #site-nav{display:none}
+
+    nav a{
+        display:flex;
+        align-items:center;
+        min-width:44px;
+        min-height:44px;
+        margin:0;
+        padding:8px 12px;
+        border-radius:6px;
+    }
+
+    nav a:focus-visible,.menu-toggle:focus-visible,.btn:focus-visible,
+    input:focus-visible,textarea:focus-visible{
+        outline:2px solid #38bdf8;
+        outline-offset:2px;
+    }
+
+    section{
+        padding:56px 20px;
+        min-height:0;
+        scroll-margin-top:68px;
+    }
+
+    .hero{
+        flex-direction:column;
+        gap:32px;
+        text-align:center;
+    }
+
+    .hero-text{width:100%}
+    .hero-text h2{font-size:clamp(2rem,7vw,3rem)}
+
+    .btn{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-width:44px;
+        min-height:44px;
+        max-width:100%;
+        font-size:1rem;
+    }
+
+    .about h2,.projects h2,.contact h2{font-size:2rem}
+
+    .container{
+        flex-direction:column;
+        gap:20px;
+        padding:0;
+    }
+
+    .container img{max-width:100%}
+
+    .projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+
+    input:not([type="hidden"]),textarea{
+        min-width:44px;
+        min-height:44px;
+        max-width:100%;
+        font-size:1rem;
+    }
+
+    .contact h3 p{font-size:1.25rem}
+}
